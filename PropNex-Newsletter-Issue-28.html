@@ -1453,37 +1453,41 @@
       /* ===== Issue 28 · Training ===== */
     :root { --green: #3ddc84; }
     .p-hero .nt-badge { background: var(--green); color: #05230f; }
-    /* ladder */
-    .lad { position: relative; max-width: 440px; margin: 30px auto 0; padding: 22px 20px 26px; border: 3px solid #2a3c86; background: linear-gradient(180deg, #0d1840, #0a1230); box-shadow: 6px 6px 0 #000; text-align: center; }
-    .lad-tip { font-family: var(--px); font-size: 9px; color: var(--gold); margin-bottom: 18px; animation: blink 1.2s steps(2) infinite; }
+    /* ladder: full-width pixel stairs */
+    .lad { position: relative; margin: 34px 0 0; text-align: center; }
+    .lad-tip { font-family: var(--px); font-size: 9px; color: var(--gold); margin-bottom: 8px; animation: blink 1.2s steps(2) infinite; }
     .lad-tip .zh { font-family: var(--hd); font-weight: 900; font-size: 15px; }
-    .lad-stair { display: grid; gap: 8px; }
-    .rung { display: flex; align-items: center; gap: 12px; height: 58px; width: calc(100% - 54px); padding: 0 8px 0 14px; border: 2px dashed rgba(125,136,173,.45); background: rgba(8,12,32,.85); text-align: left; cursor: pointer; transition: background .35s, border-color .35s, box-shadow .35s; }
-    .rung[data-i="3"] { margin-left: 54px; } .rung[data-i="2"] { margin-left: 36px; } .rung[data-i="1"] { margin-left: 18px; } .rung[data-i="0"] { margin-left: 0; }
-    .rung b { flex: none; font-family: var(--px); font-weight: 400; font-size: 12px; color: #5f6a8f; }
-    .rung .rn { display: none; flex: 1; min-width: 0; white-space: nowrap; font-family: var(--px); font-size: clamp(9px, 2.8vw, 12px); color: #fff; }
-    .rung .lk { flex: 1; font-family: var(--px); font-size: 10px; color: #2a3766; letter-spacing: .05em; overflow: hidden; white-space: nowrap; }
-    .rung.on { border: 2px solid var(--cyan); background: linear-gradient(90deg, rgba(47,125,255,.35), rgba(62,224,255,.10)); box-shadow: 0 0 18px rgba(62,224,255,.22), 4px 4px 0 #000; }
-    .rung.on b { color: var(--gold); } .rung.on .rn { display: block; } .rung.on .lk { display: none; }
-    .rung.pop { animation: rungPop .5s ease-out; }
-    @keyframes rungPop { 0% { transform: scale(.95); } 60% { transform: scale(1.03); } 100% { transform: none; } }
-    .spot { flex: none; display: grid; place-items: end center; width: 34px; height: 46px; font-style: normal; }
-    .climber { width: 30px; height: 42px; image-rendering: pixelated; filter: drop-shadow(2px 2px 0 #000); }
-    .climber.hop { animation: hop .45s ease-out; }
-    @keyframes hop { 0% { transform: translateY(14px); opacity: .3; } 55% { transform: translateY(-8px); opacity: 1; } 100% { transform: none; } }
-    .lad-start { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-top: 3px solid #2a3c86; margin-top: 4px; }
-    .lad-start span { font-family: var(--px); font-size: 9px; color: #5f6a8f; }
-    .lad-start.left span { visibility: hidden; }
-    .lad-btn { margin-top: 18px; font-family: var(--px); font-size: 11px; color: #10152e; background: var(--gold); border: 3px solid #fff; padding: 14px 26px; box-shadow: 4px 4px 0 #000, 0 0 24px rgba(255,201,60,.45); cursor: pointer; animation: btnGlow 1.6s ease-in-out infinite; }
+    .zstairs { position: relative; display: flex; align-items: flex-end; height: clamp(360px, 96vw, 440px); padding-top: 70px; }
+    .zs { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; cursor: pointer; }
+    .zs[data-i="0"] { height: 34%; } .zs[data-i="1"] { height: 56%; } .zs[data-i="2"] { height: 78%; } .zs[data-i="3"] { height: 100%; }
+    .zs-top { position: relative; flex: none; height: 14px; background: #2a3766; border-bottom: 4px solid #1a2550; }
+    .zs-face { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; padding: 10px 2px 0; overflow: hidden; min-height: 0; background: repeating-linear-gradient(0deg, #0e1838 0 22px, #0b1330 22px 26px); border-left: 3px solid #03050f; transition: background .4s; }
+    .zs-face b { font-family: var(--px); font-weight: 400; font-size: clamp(14px, 4.4vw, 22px); color: #3a4a80; }
+    .zs-face .rn { display: none; font-family: var(--px); font-size: clamp(7px, 2.1vw, 12px); line-height: 1.7; white-space: nowrap; color: #fff; }
+    .zs-face .zq { font-family: var(--px); font-size: 16px; color: #2a3766; animation: blink 1.6s steps(2) infinite; }
+    .zs.on .zs-top { background: var(--cyan); border-bottom-color: #1d8fb0; box-shadow: 0 -6px 24px rgba(62,224,255,.55); }
+    .zs.on .zs-face { background: repeating-linear-gradient(0deg, #1d4fd8 0 22px, #1a44bb 22px 26px); }
+    .zs.on .zs-face b { color: var(--gold); text-shadow: 2px 2px 0 #000; } .zs.on .rn { display: block; text-shadow: 2px 2px 0 #000; } .zs.on .zq { display: none; }
+    .zs[data-i="3"].on .zs-top { background: var(--gold); border-bottom-color: #b8860b; box-shadow: 0 -6px 30px rgba(255,201,60,.7); }
+    .zs[data-i="3"].on .zs-face { background: repeating-linear-gradient(0deg, #2f7dff 0 22px, #2a6fe6 22px 26px); }
+    .zs.pop .zs-top { animation: topPop .5s ease-out; }
+    @keyframes topPop { 0% { transform: translateY(6px); } 60% { transform: translateY(-5px); } 100% { transform: none; } }
+    .zflag { position: absolute; right: 14%; bottom: 100%; width: 3px; height: 40px; background: #cfd8ff; }
+    .zflag::after { content: ''; position: absolute; left: 3px; top: 0; width: 22px; height: 14px; background: #5f6a8f; transition: background .4s; }
+    .zs[data-i="3"].on .zflag::after { background: var(--green); animation: wave 1s steps(2) infinite; }
+    @keyframes wave { 50% { transform: skewY(8deg); } }
+    .climber { position: absolute; width: clamp(30px, 9vw, 42px); height: auto; aspect-ratio: 10 / 14; image-rendering: pixelated; filter: drop-shadow(3px 3px 0 #000); transition: left .5s ease-in-out, bottom .5s cubic-bezier(.3,1.6,.5,1); }
+    .lad-ground { height: 6px; background: #2a3c86; box-shadow: 0 6px 0 #000; }
+    .lad-btn { margin-top: 26px; font-family: var(--px); font-size: 11px; color: #10152e; background: var(--gold); border: 3px solid #fff; padding: 14px 30px; box-shadow: 4px 4px 0 #000, 0 0 24px rgba(255,201,60,.45); cursor: pointer; animation: btnGlow 1.6s ease-in-out infinite; }
     .lad-btn .zh { font-family: var(--hd); font-weight: 900; font-size: 15px; }
     .lad-btn:active { transform: translate(2px,2px); }
     .lad-btn[hidden] { display: none; }
     @keyframes btnGlow { 50% { box-shadow: 4px 4px 0 #000, 0 0 40px rgba(255,201,60,.8); } }
-    .lad-done { display: none; margin-top: 20px; padding-top: 18px; border-top: 2px dashed rgba(61,220,132,.5); }
-    .lad-done.show { display: block; animation: rungPop .6s ease-out; }
+    .lad-done { display: none; margin-top: 28px; }
+    .lad-done.show { display: block; animation: topPop .6s ease-out; }
     .lad-done b { display: inline-block; font-family: var(--px); font-weight: 400; font-size: 10px; color: #05230f; background: var(--green); padding: 7px 12px; margin-bottom: 12px; box-shadow: 3px 3px 0 #000; }
-    .lad-done p { margin: 0; font-family: var(--hd); font-weight: 900; font-size: 20px; line-height: 1.5; color: #fff; }
-    html[data-lang="en"] .lad-done p { font-family: var(--px); font-weight: 400; font-size: 11px; line-height: 2; }
+    .lad-done p { margin: 0; font-family: var(--hd); font-weight: 900; font-size: 22px; line-height: 1.5; color: #fff; }
+    html[data-lang="en"] .lad-done p { font-family: var(--px); font-weight: 400; font-size: 12px; line-height: 2; }
     .lad-done em { font-style: normal; color: var(--gold); }
     .gb-ic { flex: none; }
     /* new courses */
@@ -1518,7 +1522,7 @@
     .sc-after { max-width: 460px; margin: 22px auto 0; text-align: center; font-size: 15px; color: #dfe8ff; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s; }
     .sc-after.show { opacity: 1; transform: none; }
     .sc-after em { font-style: normal; color: var(--gold); font-weight: 700; }
-    @media (max-width: 560px) { .nc { gap: 8px; } .nc-ic { width: 46px; height: 46px; font-size: 13px; } .lad { padding: 20px 14px 24px; } }
+    @media (max-width: 560px) { .nc { gap: 8px; } .nc-ic { width: 46px; height: 46px; font-size: 13px; } .wrap > .lad { margin-left: -8px; margin-right: -8px; } }
   </style>
 
 </head>
@@ -1553,14 +1557,15 @@
       <p class="lead"><span class="zh">从 Foundation 到 Leadership，你永远知道下一步要学什么。</span><span class="en">From Foundation to Leadership, you always know what to learn next.</span></p>
 
       <div class="lad" id="lad">
-        <div class="lad-tip" id="ladTip"><span class="zh">点「往上爬」，看看四个阶梯</span><span class="en">Tap CLIMB to see all four steps</span></div>
-        <div class="lad-stair">
-          <div class="rung" data-i="3"><b>04</b><span class="rn">Leadership</span><span class="lk">████████</span><i class="spot"></i></div>
-          <div class="rung" data-i="2"><b>03</b><span class="rn">Master Skill</span><span class="lk">██████</span><i class="spot"></i></div>
-          <div class="rung" data-i="1"><b>02</b><span class="rn">Sales Mastery</span><span class="lk">███████</span><i class="spot"></i></div>
-          <div class="rung" data-i="0"><b>01</b><span class="rn">Foundation</span><span class="lk">█████</span><i class="spot"></i></div>
-          <div class="lad-start" id="ladStart"><i class="spot"><canvas class="climber" id="climber" width="10" height="14" aria-hidden="true"></canvas></i><span>START</span></div>
+        <div class="lad-tip" id="ladTip"><span class="zh">点「往上爬」，看看四个阶梯 ↓</span><span class="en">Tap CLIMB to see all four steps ↓</span></div>
+        <div class="zstairs" id="zstairs">
+          <div class="zs" data-i="0"><div class="zs-top"></div><div class="zs-face"><b>01</b><span class="rn">Foundation</span><span class="zq">?</span></div></div>
+          <div class="zs" data-i="1"><div class="zs-top"></div><div class="zs-face"><b>02</b><span class="rn">Sales<br>Mastery</span><span class="zq">?</span></div></div>
+          <div class="zs" data-i="2"><div class="zs-top"></div><div class="zs-face"><b>03</b><span class="rn">Master<br>Skill</span><span class="zq">?</span></div></div>
+          <div class="zs" data-i="3"><div class="zs-top"><i class="zflag"></i></div><div class="zs-face"><b>04</b><span class="rn">Leadership</span><span class="zq">?</span></div></div>
+          <canvas class="climber" id="climber" width="10" height="14" aria-hidden="true"></canvas>
         </div>
+        <div class="lad-ground"></div>
         <button class="lad-btn" id="ladBtn" type="button" data-track="i28_ladder_climb">▲ <span class="zh">往上爬</span><span class="en">CLIMB</span></button>
         <div class="lad-done" id="ladDone">
           <b>PATH COMPLETE</b>
@@ -1731,16 +1736,20 @@
       var S = ['..KKKKKK..','.KKKKKKKK.','.KSSSSSSK.','.SSESSESS.','.SSSSSSSS.','..SSMMSS..','...SSSS...','.CCCCCCCC.','CCCCGGCCCC','SCCCCCCCCS','SCCCCCCCCS','..BBBBBB..','..BB..BB..','..WW..WW..'];
       var col = { K: '#2a1a12', S: '#f3c9a2', E: '#10152e', M: '#c0504a', C: '#3ee0ff', G: '#ffc93c', B: '#2f7dff', W: '#ffffff' };
       S.forEach(function (row, y) { row.split('').forEach(function (ch, x) { if (col[ch]) { c.fillStyle = col[ch]; c.fillRect(x, y, 1, 1); } }); });
-      var rungs = [].slice.call(document.querySelectorAll('.rung')).sort(function (a, b) { return a.dataset.i - b.dataset.i; });
+      var steps = [].slice.call(document.querySelectorAll('.zs')), wrap = document.getElementById('zstairs');
       var at = -1, btn = document.getElementById('ladBtn');
-      function go(i) { if (i <= at || i > 3) return; for (var k = at + 1; k <= i; k++) rungs[k].classList.add('on');
-        rungs[i].classList.remove('pop'); void rungs[i].offsetWidth; rungs[i].classList.add('pop'); at = i;
-        rungs[i].querySelector('.spot').appendChild(cv); cv.classList.remove('hop'); void cv.offsetWidth; cv.classList.add('hop');
-        document.getElementById('ladStart').classList.add('left'); document.getElementById('ladTip').style.visibility = 'hidden';
+      function place() { var w = cv.offsetWidth, W = wrap.clientWidth;
+        if (at < 0) { cv.style.left = (-w * .15) + 'px'; cv.style.bottom = '0px'; return; }
+        var s = steps[at]; cv.style.left = (s.offsetLeft + (s.offsetWidth - w) / 2) + 'px'; cv.style.bottom = (s.offsetHeight) + 'px'; }
+      function go(i) { if (i <= at || i > 3) return; for (var k = at + 1; k <= i; k++) steps[k].classList.add('on');
+        steps[i].classList.remove('pop'); void steps[i].offsetWidth; steps[i].classList.add('pop'); at = i; place();
+        document.getElementById('ladTip').style.visibility = 'hidden';
         if (typeof gtag === 'function') gtag('event', 'i28_ladder', { step: i + 1 });
-        if (at === 3) { btn.hidden = true; document.getElementById('ladStart').style.display = 'none'; document.getElementById('ladTip').style.display = 'none'; setTimeout(function () { document.getElementById('ladDone').classList.add('show'); }, 450); } }
+        if (at === 3) { btn.hidden = true; setTimeout(function () { document.getElementById('ladDone').classList.add('show'); }, 500); } }
       btn.addEventListener('click', function () { go(at + 1); });
-      rungs.forEach(function (r) { r.addEventListener('click', function () { go(+r.dataset.i); }); });
+      steps.forEach(function (r) { r.addEventListener('click', function () { go(+r.dataset.i); }); });
+      cv.style.transition = 'none'; place(); setTimeout(function () { cv.style.transition = ''; }, 60);
+      window.addEventListener('resize', place);
     })();
     // new courses
     (function () { var cs = document.querySelectorAll('.nc-c'), n = 0;
