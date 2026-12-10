@@ -1489,6 +1489,12 @@
     .lad-done p { margin: 0; font-family: var(--hd); font-weight: 900; font-size: 22px; line-height: 1.5; color: #fff; }
     html[data-lang="en"] .lad-done p { font-family: var(--px); font-weight: 400; font-size: 12px; line-height: 2; }
     .lad-done em { font-style: normal; color: var(--gold); }
+    .zlvl { display: grid; gap: 8px; margin: 26px auto 0; max-width: 560px; text-align: left; }
+    .zlv { display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: 12px; padding: 12px 14px; border: 2px solid #2a3c86; background: #0b1433; box-shadow: 4px 4px 0 #000; }
+    .zlv b { grid-row: span 2; align-self: center; font-family: var(--px); font-weight: 400; font-size: 14px; color: var(--gold); }
+    .zlv .nm { font-family: var(--px); font-size: 11px; color: #fff; line-height: 1.8; }
+    .zlv .ds { font-size: 14px; color: #cdd8ff; font-weight: 700; }
+    .zlv .ds i { font-style: normal; font-family: var(--px); font-size: 8px; color: #fff; background: var(--pink); padding: 3px 6px; margin-right: 8px; vertical-align: 2px; }
     .gb-ic { flex: none; }
     /* new courses */
     .nc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 26px 0 16px; }
@@ -1567,6 +1573,12 @@
         </div>
         <div class="lad-ground"></div>
         <button class="lad-btn" id="ladBtn" type="button" data-track="i28_ladder_climb">▲ <span class="zh">往上爬</span><span class="en">CLIMB</span></button>
+        <div class="zlvl">
+          <div class="zlv"><b>01</b><span class="nm">Foundation</span><span class="ds"><span class="zh">完整课程 1.15 在 Training booth 公布</span><span class="en">Full course list at the Training booth on 15 Jan</span></span></div>
+          <div class="zlv"><b>02</b><span class="nm">Sales Mastery</span><span class="ds"><i>NEW 2027</i>Project Action Lab</span></div>
+          <div class="zlv"><b>03</b><span class="nm">Master Skill</span><span class="ds"><i>NEW 2027</i>AI</span></div>
+          <div class="zlv"><b>04</b><span class="nm">Leadership</span><span class="ds"><span class="zh">完整课程 1.15 在 Training booth 公布</span><span class="en">Full course list at the Training booth on 15 Jan</span></span></div>
+        </div>
         <div class="lad-done" id="ladDone">
           <b>PATH COMPLETE</b>
           <p><span class="zh">整条路，<br><em>1.15 在 Jumpstart 看得到</em>。</span><span class="en">See the whole path<br><em>at Jumpstart on 15 Jan</em>.</span></p>
