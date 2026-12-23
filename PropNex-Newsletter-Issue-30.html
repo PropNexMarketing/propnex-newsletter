@@ -1518,6 +1518,19 @@
     .ny img { width: 100%; }
     .ny p { margin: 0; padding: 12px 10px 14px; font-size: 13px; line-height: 1.55; color: #cdd8ff; } .ny strong { display: block; margin-bottom: 4px; font-family: var(--hd); font-weight: 900; font-size: 16px; line-height: 1.35; color: #fff; }
     .ny.hot { border-color: var(--gold); } .ny.hot .ny-d { color: #10152e; background: var(--gold); }
+    /* property matching: before / now */
+    .pm { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; margin: 28px 0 0; }
+    .pm-c { display: flex; flex-direction: column; border: 3px solid #4a5270; background: #0b1433; box-shadow: 5px 5px 0 #000; }
+    .pm-h { display: grid; place-items: center; height: 38px; font-family: var(--px); font-weight: 400; font-size: 10px; color: #fff; background: #4a5270; } .pm-h .zh { font-family: var(--hd); font-weight: 900; font-size: 16px; }
+    .pm-g { flex: 1; display: grid; gap: 8px; align-content: center; padding: 16px 14px 4px; }
+    .pm-g span { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; font-size: 13px; font-weight: 700; color: #aab3cf; background: #1a2340; } .pm-g i { font-style: normal; font-size: 11px; padding: 1px 7px; color: #fff; background: #e5384f; }
+    .pm-c > p { margin: 0; padding: 10px 12px 16px; text-align: center; font-size: 15px; color: #aab3cf; }
+    .pm .now { border-color: var(--gold); } .now .pm-h { color: #10152e; background: var(--gold); }
+    .pm ol { flex: 1; list-style: none; margin: 0; padding: 18px 16px; display: grid; gap: 16px; align-content: center; }
+    .pm li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: center; font-family: var(--hd); font-weight: 900; font-size: 18px; line-height: 1.4; color: #fff; }
+    .pm li > b { display: grid; place-items: center; height: 34px; font-family: var(--px); font-weight: 400; font-size: 12px; color: #10152e; background: var(--cyan); }
+    .pm li small { display: block; font-family: var(--bd, inherit); font-weight: 500; font-size: 14px; color: #cdd8ff; }
+    .pm-j { margin: 28px 0 0; text-align: center; } .pm-j b { font-family: var(--px); font-weight: 400; font-size: 15px; line-height: 1.6; color: var(--cyan); } .pm-j p { margin: 6px 0 0; font-family: var(--hd); font-weight: 900; font-size: 18px; color: #fff; }
     /* keynote */
     .kicker b { font-weight: inherit; color: var(--gold); }
     .kn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 0; }
@@ -1540,6 +1553,7 @@
       .ny4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .lastc { grid-template-columns: 1fr; gap: 20px; } .lastc figure { width: 62%; margin: 0 auto; }
       .kn { grid-template-columns: 1fr; gap: 10px; } .kn button { flex-direction: row; justify-content: flex-start; gap: 16px; min-height: 58px; text-align: left; padding: 10px 16px; }
+      .pm { grid-template-columns: 1fr; } .pm-g { grid-template-columns: 1fr 1fr; } .pm-g span { font-size: 12px; padding: 7px 8px; }
       .real { grid-template-columns: 112px 1fr; gap: 16px; } .real b { font-size: 17px; }
       .tkt { grid-template-columns: 1fr 118px; } .tkt-l { padding: 18px 14px; } .tkt-r { padding: 10px; } .tkt-r img { width: 94px; } .tkt-l > b { font-size: 20px; } .tkt-t { gap: 14px; font-size: 11px; }
     }
@@ -1646,10 +1660,35 @@
     </div>
   </section>
 
-  <!-- ===== 04 15 JAN ===== -->
+  <!-- ===== 04 PROPERTY MATCHING (from the company reel DhPxhgpBTCX) ===== -->
+  <section class="block" id="match">
+    <div class="wrap">
+      <div class="kicker">04 · PROPERTY MATCHING</div>
+      <h2 class="big"><span class="zh">买家急着找房，<br><em>你还在翻 group？</em></span><span class="en">Buyer needs a home ASAP.<br><em>Still scrolling groups?</em></span></h2>
+      <div class="pm">
+        <div class="pm-c old">
+          <b class="pm-h"><span class="zh">以前</span><span class="en">BEFORE</span></b>
+          <div class="pm-g" aria-hidden="true"><span>KL Listing<i>99+</i></span><span>PJ / Subang<i>99+</i></span><span>Near MRT<i>99+</i></span><span>Condo Only<i>99+</i></span></div>
+          <p><span class="zh">几十个 group，一个一个找</span><span class="en">Dozens of groups, one by one</span></p>
+        </div>
+        <div class="pm-c now">
+          <b class="pm-h"><span class="zh">现在</span><span class="en">NOW</span></b>
+          <ol>
+            <li><b>1</b><span class="zh">输入买家的要求<small>地点、房间、预算</small></span><span class="en">Enter what your buyer wants<small>Location, bedrooms, budget</small></span></li>
+            <li><b>2</b><span class="zh">一次搜完<small>WhatsApp groups + PropNex X</small></span><span class="en">Search it all at once<small>WhatsApp groups + PropNex X</small></span></li>
+            <li><b>3</b><span class="zh">直接发给买家<small>几分钟搞定</small></span><span class="en">Send matches to your buyer<small>Done in minutes</small></span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="pm-j"><b>15 JAN · TECH BOOTH</b><p><span class="zh">抢先用上，<em>当天装好带走</em></span><span class="en">Be the first to try. <em>Get set up before you leave</em></span></p></div>
+      <a class="tk-btn" href="https://www.instagram.com/reel/DhPxhgpBTCX/" target="_blank" rel="noopener" data-track="i30_reel_matching"><b>▶ <span class="zh">看 35 秒影片</span><span class="en">WATCH THE VIDEO</span></b></a>
+    </div>
+  </section>
+
+  <!-- ===== 05 15 JAN ===== -->
   <section class="block board" id="get">
     <div class="wrap">
-      <div class="kicker c">04 · <span class="zh">还有 <b data-d15>21</b> 天到 Jumpstart</span><span class="en"><b data-d15>21</b> DAYS TO JUMPSTART</span></div>
+      <div class="kicker c">05 · <span class="zh">还有 <b data-d15>21</b> 天到 Jumpstart</span><span class="en"><b data-d15>21</b> DAYS TO JUMPSTART</span></div>
       <h2 class="big c"><span class="zh">1.15 的 keynote，<br><em>你最想听什么？</em></span><span class="en">The 15 Jan keynote.<br><em>What do you want to hear?</em></span></h2>
       <div class="kn" id="kn">
         <button type="button" data-n="1"><b>A</b><span class="zh">2027 有什么新的</span><span class="en">What's new for 2027</span></button>
