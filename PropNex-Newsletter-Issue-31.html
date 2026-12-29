@@ -103,18 +103,6 @@
     @media (min-width: 860px) { section, .hero, .wear, .also { padding: 72px 24px; } .hero { padding-top: 40px; } .top { padding: 16px max(24px, calc(50vw - 520px)); } .dt { font-size: 28px; } .fine, .cr { font-size: 15px; } }
     @media (max-width: 859px) { html[data-lang="en"] h2 { font-size: 29px; } .two b { padding: 12px 4px; font-size: 16px; } }
     @media (max-width: 350px) { html[data-lang="en"] h2 { font-size: 24px; } }
-    /* E: the page is one big boarding pass */
-    .hero { padding: 24px 16px 40px; } .pass { position: relative; max-width: 460px; margin: 14px auto 0; border-radius: 22px; background: var(--gold); color: var(--navy); }
-    .pass .up { padding: 20px 18px 18px; } .pass h1 { font-size: 40px; } .pass .hny { color: var(--navy); font-size: 21px; margin: 0; } .pass .cd { margin: 4px 0; } .pass .cd b, .pass .cd span { color: var(--navy); } .pass .cd { gap: 10px; } .pass .cd b { font-size: 146px; } .pass .cd span { font-size: 25px; } .pass .dt { margin-top: 8px; } .pass .dt b { color: var(--navy); }
-    .pass .jump { position: relative; margin: 0; padding: 0 0 6px; gap: 0; border-top: 4px dashed var(--navy); max-width: none; } .pass .jump::before, .pass .jump::after { content: ''; position: absolute; top: -18px; width: 32px; height: 32px; border-radius: 50%; background: #071238; } .pass .jump::before { left: -16px; } .pass .jump::after { right: -16px; }
-    .pass .jump a { background: none; color: var(--navy); padding: 18px 4px 14px; border-radius: 0; } .pass .jump a + a { border-left: 2px solid rgba(10,26,92,.25); } .pass .jump svg { color: var(--navy); width: 42px; height: 42px; }
-    .wear, .bring, .when { padding: 0 16px 40px; background: var(--night); } .wear h2, .bring h2, .when h2 { justify-content: flex-start; margin: 0 -16px 20px; padding: 14px 16px; background: var(--cyan); color: var(--navy); } .wear h2 i, .bring h2 i, .when h2 i { background: var(--navy); color: #fff; }
-    .pass .jump a:active { filter: none; background: rgba(10,26,92,.14); } .when .tic { background: #fff; } .list { background: var(--night2); } .also { background: var(--night); }
-    @media (max-width: 350px) { .pass .cd b { font-size: 116px; } .pass .cd span { font-size: 21px; } .pass h1, html[data-lang="en"] .pass h1 { font-size: 33px; } .pass .dt { font-size: 18px; } }
-    @media (min-width: 860px) { .hero { padding: 32px 24px 56px; } .pass { display: grid; grid-template-columns: 1fr 300px; max-width: 940px; } .pass .up { padding: 30px 24px; } .pass .cd b { font-size: 190px; } .pass .cd span { font-size: 36px; } .pass h1, html[data-lang="en"] .pass h1 { font-size: 52px; } .pass .hny { font-size: 26px; }
-      .pass .jump { grid-template-columns: 1fr; padding: 0; border-top: 0; border-left: 4px dashed var(--navy); } .pass .jump::before { left: -18px; top: -16px; } .pass .jump::after { left: -18px; right: auto; top: auto; bottom: -16px; } .pass .jump a { display: flex; align-items: center; justify-content: flex-start; gap: 18px; padding: 0 32px; font-size: 25px; } .pass .jump a + a { border-left: 0; border-top: 2px solid rgba(10,26,92,.25); }
-      .wear, .bring, .when { padding: 0 24px 72px; } .wear h2, .bring h2, .when h2 { justify-content: center; margin: 0 -24px 28px; padding: 16px 24px; } .wear h2, .bring h2, .when h2, html[data-lang="en"] .wear h2, html[data-lang="en"] .bring h2, html[data-lang="en"] .when h2 { font-size: 40px; } h2 i { width: 54px; height: 54px; } }
-    @media (min-width: 351px) and (max-width: 859px) { html[data-lang="en"] .pass h1 { font-size: 36px; } }
   </style>
 </head>
 <body>
@@ -122,14 +110,11 @@
 <main>
   <section class="hero">
     <small>Newsletter #31 · Fri 1 Jan 2027</small>
-    <div class="pass"><div class="up">
     <p class="hny"><span class="zh">新年快乐！</span><span class="en">Happy New Year!</span></p>
     <div class="cd"><b id="days">14</b><span><span class="zh">天后</span><span class="en">days to</span><br>Jumpstart</span></div>
     <h1><span class="zh">你准备好了吗？</span><span class="en">Are you ready?</span></h1>
     <p class="dt"><b><span class="zh">15 Jan 星期五</span><span class="en">Fri 15 Jan</span></b><span><span class="zh">早上 9:30 报到</span><span class="en">Check in 9:30am</span></span></p>
-    </div>
     <nav class="jump" aria-label="Sections"><a href="#wear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6.500l2 5 3-1V21h10V10.500l3 1 2-5L16 3a4 4 0 0 1-8 0z"/></svg><span class="zh">穿什么</span><span class="en">Wear</span></a><a href="#bring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1.500h10a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zM7.500 5v12.500h9V5z"/></svg><span class="zh">带什么</span><span class="en">Bring</span></a><a href="#when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.500 4.500v5l3.800 2.300-1.500 2.500-5.300-3.200V6.500z"/></svg><span class="zh">几点到</span><span class="en">When</span></a></nav>
-    </div>
   </section>
 
   <section class="wear" id="wear">
