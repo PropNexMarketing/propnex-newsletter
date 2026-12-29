@@ -167,6 +167,8 @@
       .scene { top: auto; bottom: 0; height: 122%; }
       .city { display: block; width: calc(100% - 64px); max-width: 1080px; height: 420px; margin: 20px auto 24px; border-radius: 24px; object-position: 50% 30%; -webkit-mask-image: none; mask-image: none; } }
     @media (min-width: 860px) { .city { margin-bottom: 0; } footer { padding-top: 28px; } }
+    /* the white frame sits exactly on the TICKET button of app.jpg (720x1226: x 539-702, y 1119-1211) at every size */
+    .phone { box-sizing: content-box; } .hot { left: 74.86%; right: auto; top: 91.27%; bottom: auto; width: 22.64%; height: 7.5%; min-width: 0; min-height: 0; border: 0; border-radius: 5px; } .hot::before { content: ''; position: absolute; inset: -3px; border: 3px solid #fff; border-radius: 7px; } .hot::after { content: ''; position: absolute; inset: -14px -8px -12px -8px; } .hot > span { right: 0; bottom: calc(100% + 15px); }
   </style>
 </head>
 <body>
