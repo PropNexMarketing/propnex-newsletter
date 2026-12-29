@@ -84,14 +84,25 @@
       .rule { grid-template-columns: 1fr 1fr; max-width: 940px; gap: 18px; } .r2 { display: grid; align-content: center; } .phone { width: 320px; } .tic { max-width: 700px; } .day b { font-size: 120px; } .tm b { font-size: 44px; } .tm span, .pl { font-size: 19px; } .two2 { display: flex; justify-content: center; gap: 16px; max-width: 700px; margin: 0 auto; } .also { padding: 50px 24px 56px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
-    /* Jumpstart night: deep navy stars, cyan and gold */
-    body, .top { background: #03050f; color: #fff; }
-    .hero, .wear, .bring, .when, .list, .also { background: #050a22 radial-gradient(circle at 12% 18%, #fff 0 1.500px, transparent 2px) 0 0 / 97px 113px; color: #fff; border-top: 0; }
-    .hero { background: radial-gradient(70% 55% at 50% 42%, rgba(40,120,255,.55), transparent), radial-gradient(circle at 12% 18%, #cfe6ff 0 1.500px, transparent 2px) 0 0 / 97px 113px, #050a22; }
-    .wear { background: radial-gradient(75% 36% at 50% 34%, rgba(40,150,255,.6), transparent), #070f30; } .bring, .list { background: #050a22; } .when, .also { background: #0a1642; }
-    .hny, .cd b { color: #ffc93c; } .cd b { text-shadow: 0 0 44px rgba(255,190,50,.45); } .cd span { color: #3ee0ff; } h2 i { background: #ffc93c; color: #050a22; }
-    .jump a { background: #0b1b52; border: 2px solid #3ee0ff; } .say { background: #0b1b52; border: 2px solid #3ee0ff; } .rule > div { background: #0b1b52; border: 2px solid #2f5fd0; color: #fff; } .rule small { color: #9fd8ff; } .w { color: #0a1a5c; } .d { color: #0a1a5c; }
-    .phone { border-color: #1c357e; box-shadow: 0 0 50px rgba(62,224,255,.35); } .ck button { background: #0b1b52; border-color: #2f5fd0; } .ck u { border-color: #3ee0ff; } .ck [aria-pressed="true"] { background: #0e3b33; } .done { color: #ffc93c; } .line2 { border-color: #3ee0ff; color: #3ee0ff; }
+    /* Jumpstart night: deep navy stars, cyan and gold. Flat panels, no neon outlines */
+    :root { --night: #050a22; --night2: #0a1642; --panel: #142867; --ice: #e3eeff; --cyan: #3ee0ff; --gold: #ffc93c; }
+    html, body { overflow-x: clip; } body, .top { background: #03050f; color: #fff; }
+    section, .hero, .wear, .also { padding: 48px 20px; } .top { padding: 12px 20px; }
+    .hero, .wear, .bring, .when, .list, .also { background: var(--night); color: #fff; border-top: 0; } .wear, .when, .also { background: var(--night2); }
+    .hero { padding-top: 32px; background: radial-gradient(70% 55% at 50% 42%, rgba(40,120,255,.26), transparent), radial-gradient(circle at 12% 18%, #cfe6ff 0 1.5px, transparent 2px) 0 0 / 97px 113px, var(--night); }
+    .hny, .cd b, .done { color: var(--gold); } .cd span { color: var(--cyan); }
+    .dt { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; margin-top: 12px; font-size: 21px; font-weight: 900; } .dt b { font-weight: 900; color: var(--gold); }
+    .ask { margin-top: 12px; } .line, .phone, .rule, .tic, .ck, .two, .jump { margin-top: 24px; } .btn, .say, .cap, .tip { margin-top: 16px; }
+    .jump, .rule, .ck, .two { gap: 12px; } .jump a, .say, .ck button { background: var(--panel); } .ck button { border-color: transparent; } .ck u { border-color: #8fb4ff; } .ck [aria-pressed="true"] { background: #0e3b33; }
+    .rule > div { padding: 20px; border: 0; background: var(--ice); color: var(--navy); } .rule small { color: #34467f; } .w { border-color: #fff; }
+    .phone { border-color: #1b2f70; } .tip { border: 0; background: var(--panel); }
+    .map { background: var(--cyan); } .line2 { border: 2px solid #8fb4ff; color: #fff; }
+    .lt button { min-width: 48px; min-height: 44px; font-size: 15px; } .fine, .cr { font-size: 14px; }
+    .hot { min-height: 44px; min-width: 54px; }
+    .jump a, .ck button, .two a, .lt button, .btn { transition: transform .15s, filter .15s; } .jump a:active, .ck button:active, .two a:active, .lt button:active, .btn:active { transform: scale(.96); filter: brightness(1.2); }
+    @media (min-width: 860px) { section, .hero, .wear, .also { padding: 72px 24px; } .hero { padding-top: 40px; } .top { padding: 16px max(24px, calc(50vw - 520px)); } .dt { font-size: 28px; } .fine, .cr { font-size: 15px; } }
+    @media (max-width: 859px) { html[data-lang="en"] h2 { font-size: 29px; } .two b { padding: 12px 4px; font-size: 16px; } }
+    @media (max-width: 350px) { html[data-lang="en"] h2 { font-size: 24px; } }
   </style>
 </head>
 <body>
@@ -102,7 +113,8 @@
     <p class="hny"><span class="zh">新年快乐！</span><span class="en">Happy New Year!</span></p>
     <div class="cd"><b id="days">14</b><span><span class="zh">天后</span><span class="en">days to</span><br>Jumpstart</span></div>
     <h1><span class="zh">你准备好了吗？</span><span class="en">Are you ready?</span></h1>
-    <nav class="jump" aria-label="Sections"><a href="#wear"><svg viewBox="0 0 24 24"><path d="M8 3 2 6.500l2 5 3-1V21h10V10.500l3 1 2-5L16 3a4 4 0 0 1-8 0z"/></svg><span class="zh">穿什么</span><span class="en">Wear</span></a><a href="#bring"><svg viewBox="0 0 24 24"><path d="M7 1.500h10a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zM7.500 5v12.500h9V5z"/></svg><span class="zh">带什么</span><span class="en">Bring</span></a><a href="#when"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.500 4.500v5l3.800 2.300-1.500 2.500-5.300-3.200V6.500z"/></svg><span class="zh">几点到</span><span class="en">When</span></a></nav>
+    <p class="dt"><b><span class="zh">15 Jan 星期五</span><span class="en">Fri 15 Jan</span></b><span><span class="zh">早上 9:30 报到</span><span class="en">Check in 9:30am</span></span></p>
+    <nav class="jump" aria-label="Sections"><a href="#wear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 2 6.500l2 5 3-1V21h10V10.500l3 1 2-5L16 3a4 4 0 0 1-8 0z"/></svg><span class="zh">穿什么</span><span class="en">Wear</span></a><a href="#bring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1.500h10a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zM7.500 5v12.500h9V5z"/></svg><span class="zh">带什么</span><span class="en">Bring</span></a><a href="#when"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1.500 4.500v5l3.800 2.300-1.500 2.500-5.300-3.200V6.500z"/></svg><span class="zh">几点到</span><span class="en">When</span></a></nav>
   </section>
 
   <section class="wear" id="wear">
@@ -135,8 +147,8 @@
       <div class="tm"><p><b>9:30am</b><span><span class="zh">报到，拿 T-shirt</span><span class="en">Check in, get your T-shirt</span></span></p><p><b>10:00am</b><span><span class="zh">正式开始</span><span class="en">We start</span></span></p></div>
       <div class="pl"><b>The Vertical</b>Connexion Conference<br>&amp; Event Centre<br>Bangsar South, Kuala Lumpur</div>
     </div>
-    <div class="two2"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vertical%2C%20Connexion%20Conference%20%26%20Event%20Centre%2C%20Bangsar%20South%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-track="i31_map"><span class="zh">打开地图</span><span class="en">Open the map</span></a>
-    <a class="btn line2" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jumpstart%202027%20%28check%20in%209%3A30am%2C%20starts%2010am%29&amp;dates=20270115T093000/20270115T100000&amp;ctz=Asia/Kuala_Lumpur&amp;details=Wear%20white%20or%20light%20blue%20denim%20bottoms.%20Bring%20your%20phone%3A%20your%20ticket%20is%20under%20TICKET%20in%20the%20app.&amp;location=The%20Vertical%2C%20Connexion%20Conference%20%26%20Event%20Centre%2C%20Bangsar%20South%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-track="i31_calendar"><span class="zh">加进 Google Calendar</span><span class="en">Add to Google Calendar</span></a></div>
+    <div class="two2"><a class="btn map" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Vertical%2C%20Connexion%20Conference%20%26%20Event%20Centre%2C%20Bangsar%20South%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-track="i31_map"><span class="zh">打开地图</span><span class="en">Open the map</span></a>
+    <a class="btn line2" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Jumpstart%202027%20%28check%20in%209%3A30am%2C%20starts%2010am%29&amp;dates=20270115/20270116&amp;details=Wear%20white%20or%20light%20blue%20denim%20bottoms.%20Bring%20your%20phone%3A%20your%20ticket%20is%20under%20TICKET%20in%20the%20app.&amp;location=The%20Vertical%2C%20Connexion%20Conference%20%26%20Event%20Centre%2C%20Bangsar%20South%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-track="i31_calendar"><span class="zh">加进 Google Calendar</span><span class="en">Add to Google Calendar</span></a></div>
   </section>
 
   <section class="list" id="list">
